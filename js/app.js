@@ -55,6 +55,10 @@ async function iniciarModales() {
 }
 
 function renderizarTareas() {
+    if (taskManager.updateOverdueTasks()) {
+        taskManager.save();
+    }
+
     contenedorTareas.innerHTML = '';
 
     taskManager.tasks.slice().reverse().forEach((tarea) => {
@@ -70,6 +74,16 @@ function renderizarTareas() {
             claseEtiqueta = 'bg-primary';
         }
 
+        let textoEstado = '';
+        let claseEstado = 'd-none';
+        if (tarea.status === 'COMPLETADA') {
+            textoEstado = 'Completada';
+            claseEstado = 'bg-success';
+        } else if (tarea.status === 'VENCIDA') {
+            textoEstado = 'Vencida';
+            claseEstado = 'bg-warning text-dark';
+        }
+
         const columnaTarea = document.createElement('div');
         columnaTarea.className = 'task-list-item';
         columnaTarea.dataset.taskId = tarea.id;
@@ -80,7 +94,10 @@ function renderizarTareas() {
             <div class="task-content">
                 <div class="task-heading">
                     <h5 class="task-title"></h5>
-                    <span class="badge ${claseEtiqueta}"></span>
+                    <div class="task-badges">
+                        <span class="badge ${claseEtiqueta} task-category"></span>
+                        <span class="badge ${claseEstado} task-status-badge">${textoEstado}</span>
+                    </div>
                 </div>
                 <p class="task-desc"></p>
                 <div class="task-meta">
@@ -103,7 +120,7 @@ function renderizarTareas() {
 
         columnaTarea.querySelector('.task-title').textContent = tarea.name;
         columnaTarea.querySelector('.task-desc').textContent = tarea.description;
-        columnaTarea.querySelector('.badge').textContent = tarea.category;
+        columnaTarea.querySelector('.task-category').textContent = tarea.category;
 
         const checkbox = columnaTarea.querySelector('.form-check-input');
         if (tarea.status === 'COMPLETADA') {
@@ -120,6 +137,7 @@ function renderizarTareas() {
             columnaTarea.classList.toggle('task-completed', checkbox.checked);
             columnaTarea.classList.toggle('is-completed', checkbox.checked);
             taskManager.save();
+            taskManager.render();
         });
 
         if (tarea.status === 'COMPLETADA') {
@@ -161,6 +179,9 @@ contenedorTareas.addEventListener('click', function (event) {
         if (task.status === 'COMPLETADA') {
             viewStatus.textContent = 'Completada';
             viewStatus.className = 'badge view-modal-badge badge-status-completed';
+        } else if (task.status === 'VENCIDA') {
+            viewStatus.textContent = 'Vencida';
+            viewStatus.className = 'badge view-modal-badge bg-warning text-dark';
         } else {
             viewStatus.textContent = 'Por hacer';
             viewStatus.className = 'badge view-modal-badge badge-status-pending';
@@ -201,3 +222,10 @@ contenedorTareas.addEventListener('click', function (event) {
 taskManager.render = renderizarTareas;
 taskManager.render();
 iniciarModales();
+
+setInterval(function () {
+    if (taskManager.updateOverdueTasks()) {
+        taskManager.save();
+        taskManager.render();
+    }
+}, 60000);

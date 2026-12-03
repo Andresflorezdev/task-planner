@@ -181,10 +181,19 @@ body {
     gap: 1rem;
 }
 
+.task-badges {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+}
+
 .task-title {
     font-size: 1rem;
     font-weight: 600;
     margin: 0;
+    min-width: 0;
     overflow-wrap: anywhere;
 }
 
@@ -300,6 +309,10 @@ body {
 
     .task-heading {
         align-items: flex-start;
+    }
+
+    .task-badges {
+        flex-wrap: wrap;
     }
 
     .task-meta {
