@@ -70,3 +70,14 @@ task-planner/
 3. Escribe `taskManager.tasks` y presiona `Enter` para inspeccionar el arreglo, o `console.table(taskManager.tasks)` para verlo como tabla.
 
 La consola también muestra la tabla al cargar las seis tareas de prueba y después de cada registro desde el formulario. Cada tarea incluye `id`, `name`, `description`, `dueDate`, `category` y `status`.
+
+## Sprint 3 – Persistencia y estados de las tareas
+
+- `TaskManager.save()` guarda la colección de tareas y `currentId` en `localStorage`, con las claves `tasks` y `currentId`.
+- Las tareas se serializan con `JSON.stringify()` y se recuperan con `JSON.parse()`. `currentId` se guarda como texto con `String()` y vuelve a número con `Number()` al cargar.
+- `TaskManager.load()` recupera las tareas y el identificador al iniciar la aplicación. Si no hay un identificador guardado, calcula el mayor ID presente para mantener la secuencia de nuevas tareas.
+- La carga conserva compatibilidad con las tareas guardadas anteriormente bajo la clave `taskPlannerTasks` y las migra al formato actual.
+- Después de crear una tarea o actualizar su estado, la aplicación guarda los cambios para que se conserven al recargar.
+- Al marcar la casilla de una tarea, su estado cambia a `COMPLETADA` y la tarjeta muestra ese estado junto a la categoría. La guía denomina `DONE` a este estado.
+- Las tareas pendientes cuya fecha límite ya pasó reciben el estado `VENCIDA`. La aplicación revisa las fechas al cargar y mientras permanece abierta; las tareas completadas conservan su estado.
+- Las tareas de ejemplo incluyen dos vencidas y las demás tienen fechas futuras.
