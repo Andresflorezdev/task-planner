@@ -88,5 +88,7 @@ if (taskManager.tasks.length === 0
     taskManager.save();
 }
 
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
 console.info('Tareas cargadas en TaskManager:');
 console.table(taskManager.tasks);

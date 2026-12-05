@@ -10,26 +10,52 @@
     --text-primary: #e8e8e8;
     --text-secondary: #b5b5b5;
     --text-muted: #858585;
+    --weather-icon-color: #d6d6d6;
+    --bg-progress-track: #484848;
+    --delete-btn-color: #ff8a96;
+    --delete-btn-hover: #ffb0b8;
     --border-radius-xl: 8px;
     --border-radius-lg: 6px;
     --border-radius-sm: 4px;
-    --transition: background-color 0.2s ease, color 0.2s ease;
+    --transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="light"] {
+    --bg-body: #f4f5f7;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8f9fa;
+    --border-color: #dfe3e8;
+    --border-color-hover: #c4cdd5;
+    --primary-purple: #6255c7;
+    --text-primary: #1f2328;
+    --text-secondary: #57606a;
+    --text-muted: #6e7781;
+    --weather-icon-color: #eab308;
+    --bg-progress-track: #e2e8f0;
+    --delete-btn-color: #dc3545;
+    --delete-btn-hover: #b02a37;
 }
 
 /* Base */
 body {
     background-color: var(--bg-body);
     color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: var(--transition);
 }
 
 /* Header */
 .app-header {
     background-color: var(--bg-sidebar);
     border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
     padding: 0.9rem 1.75rem;
+    transition: var(--transition);
 }
 
 .brand-icon-box {
@@ -64,46 +90,80 @@ body {
     font-size: 0.9rem;
 }
 
+.theme-switch-wrapper .form-switch {
+    padding-left: 0;
+    min-height: auto;
+}
+
 .theme-switch-wrapper .form-check-input {
     background-color: var(--border-color);
     border-color: var(--text-muted);
     cursor: pointer;
     width: 2.2em;
     height: 1.2em;
+    margin: 0;
+    float: none;
 }
 
-.account-link {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
+.theme-switch-wrapper .form-check-label {
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+}
+
+.theme-switch-wrapper .form-check-label i {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.6rem;
-    border-radius: var(--border-radius-sm);
-    transition: var(--transition);
-}
-
-.account-link:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-card);
+    line-height: 1;
 }
 
 /* Layout y Panel Central */
 .app-layout {
-    min-height: calc(100vh - 65px);
+    flex: 1 0 auto;
+    min-height: 0;
     padding: 1.25rem 1.5rem;
+}
+
+.app-layout > .row {
+    height: auto !important;
+}
+
+.app-layout > .row,
+.app-layout > .row > section,
+.widgets-container {
+    min-height: 0;
+}
+
+.app-footer {
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    padding: 0.85rem 1.5rem;
+    transition: var(--transition);
+}
+
+.app-footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.app-footer a:hover {
+    color: var(--primary-purple);
+    text-decoration: underline;
 }
 
 .center-board {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-xl);
-    min-height: 100%;
     display: flex;
     flex-direction: column;
+    height: auto;
+    min-height: 0;
     padding: 1.5rem;
+    transition: var(--transition);
 }
 
 /* Panel Central y Botón Nueva Tarea */
@@ -149,11 +209,16 @@ body {
 /* Tareas en formato de lista */
 .task-list {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .task-list-item {
     border-bottom: 1px solid var(--border-color);
+    flex: 0 0 auto;
 }
 
 .task-row {
@@ -282,16 +347,16 @@ body {
     padding: 0.35rem 0.65rem;
     border: 1px solid rgba(220, 53, 69, 0.45);
     border-radius: var(--border-radius-sm);
-    color: #ff8a96;
+    color: var(--delete-btn-color);
     font-size: 0.82rem;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-delete-task:hover,
 .btn-delete-task:focus-visible {
     background-color: rgba(220, 53, 69, 0.14);
     border-color: #dc3545;
-    color: #ffb0b8;
+    color: var(--delete-btn-hover);
 }
 
 @media (max-width: 575.98px) {
@@ -333,6 +398,7 @@ body {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg);
     padding: 1rem;
+    transition: var(--transition);
 }
 
 .widget-title {
@@ -358,7 +424,7 @@ body {
 
 .weather-icon {
     font-size: 2rem;
-    color: #d6d6d6;
+    color: var(--weather-icon-color);
 }
 
 .weather-degrees {
@@ -397,7 +463,7 @@ body {
 
 .custom-progress {
     height: 8px;
-    background-color: #484848;
+    background-color: var(--bg-progress-track);
     border-radius: 4px;
     overflow: hidden;
     margin-bottom: 0.6rem;
@@ -405,6 +471,7 @@ body {
 
 .custom-progress .progress-bar {
     background-color: var(--primary-purple);
+    transition: width 0.3s ease;
 }
 
 .progress-pct {
@@ -429,11 +496,19 @@ body {
     gap: 0.6rem;
     font-size: 0.88rem;
     color: var(--text-secondary);
+    min-width: 0;
 }
 
 .next-tasks-item i {
     font-size: 0.75rem;
     color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.next-tasks-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .quote-text {
@@ -443,4 +518,105 @@ body {
     line-height: 1.45;
 }
 
+@media (min-width: 768px) and (max-height: 700px) {
+    .widgets-container {
+        gap: 0.5rem;
+    }
 
+    .widget-card {
+        padding: 0.6rem;
+    }
+
+    .widget-title {
+        margin-bottom: 0.5rem;
+    }
+
+    .weather-top {
+        margin-bottom: 0.5rem;
+    }
+
+    .weather-details {
+        gap: 0.3rem;
+        padding-top: 0.5rem;
+    }
+
+    .next-tasks-list {
+        gap: 0.45rem;
+    }
+
+    .custom-progress {
+        margin-bottom: 0.45rem;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 600px) {
+    .app-layout {
+        padding-bottom: 1rem;
+        padding-top: 1rem;
+    }
+
+    .app-footer {
+        padding-bottom: 0.7rem;
+        padding-top: 0.7rem;
+    }
+
+    .widgets-container {
+        gap: 0.35rem;
+    }
+
+    .widget-card {
+        padding: 0.4rem;
+    }
+
+    .widget-title {
+        margin-bottom: 0.35rem;
+    }
+
+    .weather-top {
+        margin-bottom: 0.35rem;
+    }
+
+    .weather-details {
+        gap: 0.25rem;
+        padding-top: 0.4rem;
+    }
+
+    .next-tasks-list {
+        gap: 0.35rem;
+    }
+
+    .custom-progress {
+        margin-bottom: 0.4rem;
+    }
+}
+
+@media (max-width: 767.98px), (min-width: 768px) and (max-height: 500px) {
+    body {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .app-layout {
+        flex: 0 0 auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .app-layout > .row {
+        height: auto !important;
+    }
+
+    .app-layout > .row > section,
+    .widgets-container {
+        height: auto;
+    }
+
+    .center-board {
+        height: auto;
+    }
+
+    .task-list {
+        flex: 0 1 auto;
+        max-height: 55vh;
+    }
+}

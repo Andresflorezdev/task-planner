@@ -21,16 +21,13 @@
             <!-- Selector de Tema Claro / Oscuro -->
             <div class="theme-switch-wrapper">
                 <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
-                    <input class="form-check-input" type="checkbox" id="themeSwitch" role="switch">
-                    <label class="form-check-label" for="themeSwitch">Claro</label>
+                    <input class="form-check-input" type="checkbox" id="themeSwitch" role="switch" aria-label="Cambiar entre modo oscuro y claro">
+                    <label class="form-check-label d-inline-flex align-items-center gap-1" for="themeSwitch" id="themeSwitchLabel">
+                        <i class="bi bi-moon-stars"></i>
+                        <span>Oscuro</span>
+                    </label>
                 </div>
             </div>
-
-            <!-- Botón Cuenta -->
-            <a href="#" class="account-link">
-                <i class="bi bi-person fs-5"></i>
-                <span>Cuenta</span>
-            </a>
         </div>
     </header>
 
@@ -88,11 +85,11 @@
                         <i class="bi bi-bar-chart-fill"></i>
                         <span>Mi progreso</span>
                     </div>
-                    <div class="progress-stats">6 de 10 tareas</div>
-                    <div class="progress custom-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-bar" style="width: 60%"></div>
+                    <div class="progress-stats" id="progressStats">0 de 0 tareas</div>
+                    <div class="progress custom-progress" id="progressBarContainer" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
                     </div>
-                    <p class="progress-pct">60 % completado</p>
+                    <p class="progress-pct" id="progressPct">0 % completado</p>
                 </div>
 
                 <!--próximas tareas-->
@@ -101,20 +98,7 @@
                         <i class="bi bi-calendar3"></i>
                         <span>Próximas tareas</span>
                     </div>
-                    <ul class="next-tasks-list">
-                        <li class="next-tasks-item">
-                            <i class="bi bi-circle"></i>
-                            <span>Estudiar Java</span>
-                        </li>
-                        <li class="next-tasks-item">
-                            <i class="bi bi-circle"></i>
-                            <span>Terminar proyecto</span>
-                        </li>
-                        <li class="next-tasks-item">
-                            <i class="bi bi-circle"></i>
-                            <span>Revisar pendientes</span>
-                        </li>
-                    </ul>
+                    <ul class="next-tasks-list" id="nextTasksList"></ul>
                 </div>
 
                 <!--consejo del día-->
@@ -123,13 +107,23 @@
                         <i class="bi bi-lightbulb"></i>
                         <span>Consejo del día</span>
                     </div>
-                    <p class="quote-text">“Organiza tu tiempo, alcanza tus metas.”</p>
+                    <p class="quote-text" id="dailyQuote"></p>
                 </div>
 
             </aside>
 
         </div>
     </main>
+
+    <footer class="app-footer d-flex flex-wrap justify-content-center align-items-center gap-2 text-center">
+        <span>
+            © <span id="currentYear"></span> Desarrollado por Andrés Felipe Flórez Paternina.
+            Todos los derechos reservados.
+        </span>
+        <a href="https://github.com/Andresflorezdev" target="_blank" rel="noopener noreferrer">
+            GitHub
+        </a>
+    </footer>
 
     <!-- Contenedor modular de modales -->
     <div id="modalsContainer"></div>
