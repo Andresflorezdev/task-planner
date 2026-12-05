@@ -12,8 +12,6 @@ Construir una aplicación web que facilite la planificación y gestión de tarea
 - CSS3
 - Bootstrap 5
 - JavaScript
-- Java
-- Spring Boot
 
 
 ## Diseño y planificación
