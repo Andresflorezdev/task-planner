@@ -26,6 +26,14 @@
     cursor: pointer;
 }
 
+[data-theme="light"] .custom-modal input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none;
+}
+
+[data-theme="light"] .custom-modal .btn-close-white {
+    filter: none;
+}
+
 .btn-save-task {
     background-color: var(--primary-purple);
     color: #fff;

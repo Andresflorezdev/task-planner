@@ -1,4 +1,4 @@
-import { cargarModales, inicializarModales } from './inicializar.js';
+import { cargarModales, inicializarModales, inicializarTema, inicializarConsejoDelDia } from './inicializar.js';
 
 const contenedorTareas = document.querySelector("#taskContainer");
 
@@ -52,6 +52,98 @@ async function iniciarModales() {
             taskManager.render();
         }
     });
+}
+
+function actualizarWidgetsLaterales() {
+    const progressStats = document.querySelector('#progressStats');
+    const progressBarContainer = document.querySelector('#progressBarContainer');
+    const progressBar = document.querySelector('#progressBar');
+    const progressPct = document.querySelector('#progressPct');
+    const nextTasksList = document.querySelector('#nextTasksList');
+
+    const totalTareas = taskManager.tasks.length;
+    const tareasCompletadas = taskManager.tasks.filter(function (tarea) {
+        return tarea.status === 'COMPLETADA';
+    }).length;
+    let porcentaje = 0;
+    if (totalTareas > 0) {
+        porcentaje = Math.round((tareasCompletadas / totalTareas) * 100);
+    }
+
+    if (progressStats) {
+        let palabraTarea = 'tareas';
+        if (totalTareas === 1) {
+            palabraTarea = 'tarea';
+        }
+        progressStats.textContent = `${tareasCompletadas} de ${totalTareas} ${palabraTarea}`;
+    }
+    if (progressBarContainer) {
+        progressBarContainer.setAttribute('aria-valuenow', String(porcentaje));
+    }
+    if (progressBar) {
+        progressBar.style.width = `${porcentaje}%`;
+    }
+    if (progressPct) {
+        progressPct.textContent = `${porcentaje} % completado`;
+    }
+
+    if (nextTasksList) {
+        nextTasksList.innerHTML = '';
+
+        const proximasTareas = taskManager.tasks
+            .filter(function (tarea) {
+                return tarea.status !== 'COMPLETADA';
+            })
+            .sort(function (a, b) {
+                if (a.dueDate !== b.dueDate) {
+                    return a.dueDate.localeCompare(b.dueDate);
+                }
+                return a.id - b.id;
+            })
+            .slice(0, 3);
+
+        if (proximasTareas.length === 0) {
+            const emptyItem = document.createElement('li');
+            emptyItem.className = 'next-tasks-item';
+            emptyItem.innerHTML = '<i class="bi bi-check2-circle"></i><span>No hay tareas pendientes</span>';
+            nextTasksList.appendChild(emptyItem);
+        } else {
+            proximasTareas.forEach(function (tarea) {
+                const item = document.createElement('li');
+                item.className = 'next-tasks-item';
+
+                const icon = document.createElement('i');
+                if (tarea.status === 'VENCIDA') {
+                    icon.className = 'bi bi-exclamation-circle text-warning';
+                } else {
+                    icon.className = 'bi bi-circle';
+                }
+
+                const textSpan = document.createElement('span');
+                textSpan.textContent = tarea.name;
+                textSpan.title = `${tarea.name} (${tarea.dueDate})`;
+
+                item.appendChild(icon);
+                item.appendChild(textSpan);
+                nextTasksList.appendChild(item);
+            });
+        }
+    }
+}
+
+function ajustarAlturaPanelTareas() {
+    const panelTareas = document.querySelector('.center-board');
+    const consejoDelDia = document.querySelector('.widgets-container > .widget-card:last-child');
+    const esDistribucionDesktop = window.matchMedia('(min-width: 768px) and (min-height: 501px)').matches;
+
+    if (!esDistribucionDesktop) {
+        panelTareas.style.height = '';
+        return;
+    }
+
+    const alturaPanel = consejoDelDia.getBoundingClientRect().bottom
+        - panelTareas.getBoundingClientRect().top;
+    panelTareas.style.height = `${Math.ceil(alturaPanel)}px`;
 }
 
 function renderizarTareas() {
@@ -147,6 +239,9 @@ function renderizarTareas() {
 
         contenedorTareas.appendChild(columnaTarea);
     });
+
+    actualizarWidgetsLaterales();
+    ajustarAlturaPanelTareas();
 }
 
 contenedorTareas.addEventListener('click', function (event) {
@@ -219,11 +314,16 @@ contenedorTareas.addEventListener('click', function (event) {
     deleteModal.show();
 });
 
+inicializarTema();
+inicializarConsejoDelDia();
 taskManager.render = renderizarTareas;
 taskManager.render();
 iniciarModales();
+window.addEventListener('resize', ajustarAlturaPanelTareas);
 
 setInterval(function () {
+    inicializarConsejoDelDia();
+    ajustarAlturaPanelTareas();
     if (taskManager.updateOverdueTasks()) {
         taskManager.save();
         taskManager.render();
