@@ -104,9 +104,11 @@ class TaskManager {
         const highestTaskId = this.tasks.reduce(function (highestId, task) {
             return Math.max(highestId, Number(task.id) || 0);
         }, 0);
-        this.currentId = currentId !== null && currentId !== ''
-            ? Math.max(Number(currentId) || 0, highestTaskId)
-            : highestTaskId;
+        if (currentId !== null && currentId !== '') {
+            this.currentId = Math.max(Number(currentId) || 0, highestTaskId);
+        } else {
+            this.currentId = highestTaskId;
+        }
 
         this.updateOverdueTasks();
 
