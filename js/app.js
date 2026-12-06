@@ -1,14 +1,22 @@
 import { cargarModales, inicializarModales, inicializarTema, inicializarConsejoDelDia } from './inicializar.js';
 
 const contenedorTareas = document.querySelector("#taskContainer");
+const buscadorTareas = document.querySelector("#taskSearch");
+
+function normalizarTextoBusqueda(texto) {
+    return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase();
+}
 
 function obtenerFechaActual() {
     const fechaActual = new Date();
-    const anio = fechaActual.getFullYear();
+    const año = fechaActual.getFullYear();
     const mes = String(fechaActual.getMonth() + 1).padStart(2, '0');
     const dia = String(fechaActual.getDate()).padStart(2, '0');
 
-    return anio + '-' + mes + '-' + dia;
+    return año + '-' + mes + '-' + dia;
 }
 
 function validarTarea(tarea, alertaError) {
@@ -153,7 +161,29 @@ function renderizarTareas() {
 
     contenedorTareas.innerHTML = '';
 
-    taskManager.tasks.slice().reverse().forEach((tarea) => {
+    const terminoBusqueda = normalizarTextoBusqueda(buscadorTareas.value.trim());
+    const tareasVisibles = taskManager.tasks.slice().reverse().filter(function (tarea) {
+        const contenidoTarea = [
+            tarea.name,
+            tarea.description,
+            tarea.category,
+            tarea.status,
+            tarea.dueDate
+        ].join(' ');
+
+        return normalizarTextoBusqueda(contenidoTarea).includes(terminoBusqueda);
+    });
+
+    if (tareasVisibles.length === 0) {
+        const mensajeVacio = document.createElement('p');
+        mensajeVacio.className = 'text-center text-muted py-4';
+        mensajeVacio.textContent = terminoBusqueda
+            ? 'No se encontraron tareas que coincidan con la búsqueda.'
+            : 'No hay tareas para mostrar.';
+        contenedorTareas.appendChild(mensajeVacio);
+    }
+
+    tareasVisibles.forEach((tarea) => {
         let claseEtiqueta = 'bg-secondary';
 
         if (tarea.category === 'Urgente') {
@@ -319,6 +349,7 @@ inicializarConsejoDelDia();
 taskManager.render = renderizarTareas;
 taskManager.render();
 iniciarModales();
+buscadorTareas.addEventListener('input', taskManager.render);
 window.addEventListener('resize', ajustarAlturaPanelTareas);
 
 setInterval(function () {
