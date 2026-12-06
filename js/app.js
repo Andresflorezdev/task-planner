@@ -224,7 +224,6 @@ function renderizarTareas() {
                 <p class="task-desc"></p>
                 <div class="task-meta">
                     <span><i class="bi bi-calendar3"></i>${tarea.dueDate}</span>
-                    <span><i class="bi bi-person"></i>Andres F.</span>
                 </div>
                 <div class="task-actions">
                     <button type="button" class="btn btn-view-task view-button" aria-label="Ver tarea completa ${tarea.name}">

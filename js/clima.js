@@ -119,7 +119,44 @@ function manejarErrorUbicacion(error) {
     mostrarMensajeClima(`${mensaje} Se mantiene ${ubicacionClimaActual.label}.`, true);
 }
 
+async function obtenerNombreUbicacion(latitude, longitude) {
+    const parametros = new URLSearchParams({
+        latitude: String(latitude),
+        longitude: String(longitude),
+        localityLanguage: 'es'
+    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(function () {
+        controller.abort();
+    }, 5000);
+
+    try {
+        const respuesta = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?${parametros.toString()}`,
+            { signal: controller.signal }
+        );
+        if (!respuesta.ok) {
+            throw new Error(`El servicio de geocodificación respondió con estado ${respuesta.status}.`);
+        }
+
+        const datos = await respuesta.json();
+        const localidad = datos.city || datos.locality || datos.principalSubdivision;
+        if (typeof localidad !== 'string' || !localidad) {
+            throw new TypeError('La respuesta de geocodificación no contiene una localidad válida.');
+        }
+
+        return datos.countryName ? `${localidad}, ${datos.countryName}` : localidad;
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 function solicitarUbicacionClima() {
+    if (window.isSecureContext === false) {
+        mostrarMensajeClima('La ubicación requiere una conexión HTTPS o abrir la aplicación en localhost.', true);
+        return;
+    }
+
     if (!navigator.geolocation) {
         mostrarMensajeClima('Este navegador no permite consultar la ubicación. Se mantiene Medellín.', true);
         return;
@@ -134,12 +171,23 @@ function solicitarUbicacionClima() {
             const ubicacion = {
                 latitude: posicion.coords.latitude,
                 longitude: posicion.coords.longitude,
-                label: 'Tu ubicación'
+                label: 'Ubicación actual'
             };
+
+            let nombreUbicacionDisponible = true;
+            try {
+                ubicacion.label = await obtenerNombreUbicacion(ubicacion.latitude, ubicacion.longitude);
+            } catch (error) {
+                nombreUbicacionDisponible = false;
+                console.warn('No fue posible identificar el nombre de la ubicación.', error);
+            }
 
             ubicacionClimaActual = ubicacion;
             weatherLocationButton.querySelector('span').textContent = 'Actualizar mi ubicación';
             await actualizarClima(ubicacion);
+            if (!nombreUbicacionDisponible) {
+                mostrarMensajeClima('No se pudo identificar la ciudad; se conservan tus coordenadas.', true);
+            }
             weatherLocationButton.disabled = false;
         },
         function (error) {
