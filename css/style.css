@@ -422,6 +422,10 @@ body {
     margin-bottom: 0.75rem;
 }
 
+.weather-temp {
+    text-align: right;
+}
+
 .weather-icon {
     font-size: 2rem;
     color: var(--weather-icon-color);
