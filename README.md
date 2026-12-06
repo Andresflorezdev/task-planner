@@ -42,6 +42,7 @@ task-planner/
 │   ├── app.js
 │   ├── index.js
 │   ├── inicializar.js
+│   ├── clima.js
 │   └── taskManager.js
 └── index.html
 ```
@@ -76,6 +77,8 @@ La consola también muestra la tabla al cargar las seis tareas de prueba y despu
 - `TaskManager.load()` recupera las tareas y el identificador al iniciar la aplicación. Si no hay un identificador guardado, calcula el mayor ID presente para mantener la secuencia de nuevas tareas.
 - La carga conserva compatibilidad con las tareas guardadas anteriormente bajo la clave `taskPlannerTasks` y las migra al formato actual.
 - Después de crear una tarea o actualizar su estado, la aplicación guarda los cambios para que se conserven al recargar.
+- El buscador filtra las tareas en tiempo real por nombre, descripción, categoría, estado o fecha, sin modificar los datos guardados.
+- `js/clima.js` administra el widget del clima, la hora y la ubicación. Consulta Open-Meteo al cargar y cada hora, inicialmente para Medellín. El botón solicita permiso explícito al navegador y, si se concede, consulta el clima para las coordenadas del dispositivo sin guardarlas. La hora se actualiza cada minuto según la zona horaria devuelta por el servicio.
 - Al marcar la casilla de una tarea, su estado cambia a `COMPLETADA` y la tarjeta muestra ese estado junto a la categoría. La guía denomina `DONE` a este estado.
 - Las tareas pendientes cuya fecha límite ya pasó reciben el estado `VENCIDA`. La aplicación revisa las fechas al cargar y mientras permanece abierta; las tareas completadas conservan su estado.
 - Las tareas de ejemplo incluyen dos vencidas y las demás tienen fechas futuras.

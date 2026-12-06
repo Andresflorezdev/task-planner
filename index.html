@@ -45,7 +45,7 @@
                                 <span class="input-group-text">
                                     <i class="bi bi-search"></i>
                                 </span>
-                                <input type="text" class="form-control" placeholder="Buscar tarea...">
+                                <input type="search" class="form-control" id="taskSearch" placeholder="Buscar tarea..." aria-label="Buscar tareas">
                             </div>
                         </div>
 
@@ -61,22 +61,27 @@
             <aside class="col-12 col-md-3 col-xl-3 widgets-container">
                 <div class="widget-card">
                     <div class="weather-top">
-                        <i class="bi bi-brightness-high weather-icon"></i>
+                        <i class="bi bi-cloud-sun weather-icon" id="weatherIcon" aria-hidden="true"></i>
                         <div class="weather-temp">
-                            <div class="weather-degrees">24°</div>
-                            <span class="weather-condition">Soleado</span>
+                            <div class="weather-degrees" id="weatherDegrees">--°</div>
+                            <span class="weather-condition" id="weatherCondition">Cargando clima...</span>
                         </div>
                     </div>
                     <div class="weather-details">
                         <div class="weather-item">
                             <i class="bi bi-clock"></i>
-                            <span>10:45 AM</span>
+                            <span id="weatherTime">--:--</span>
                         </div>
                         <div class="weather-item">
                             <i class="bi bi-geo-alt"></i>
-                            <span>Medellín</span>
+                            <span id="weatherLocation">Medellín</span>
                         </div>
                     </div>
+                    <button type="button" class="btn btn-sm weather-location-button" id="weatherLocationButton" aria-describedby="weatherMessage">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Usar mi ubicación</span>
+                    </button>
+                    <p class="weather-message text-muted" id="weatherMessage" role="status" aria-live="polite"></p>
                 </div>
 
                 <!--progreso de tareas-->
@@ -132,5 +137,6 @@
     <script src="js/taskManager.js"></script>
     <script src="js/index.js"></script>
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/clima.js"></script>
 </body>
 </html>
