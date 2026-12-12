@@ -109,7 +109,7 @@ export async function cargarModales(ruta = 'html/modals.html') {
     }
 }
 
-export function inicializarModales({ onCrearTarea, onEliminarTarea, fechaMinima, validarTarea }) {
+export function inicializarModales({ onCrearTarea, onEditarTarea, onEliminarTarea, fechaMinima, validarTarea }) {
     const formularioNuevaTarea = document.querySelector("#newTaskForm");
     const alertaError = document.querySelector("#alertError");
     const campoFechaTarea = document.querySelector("#newTaskDateInput");
@@ -158,6 +158,31 @@ export function inicializarModales({ onCrearTarea, onEliminarTarea, fechaMinima,
 
                 instanciaModal.hide();
             }
+        });
+    }
+
+    const formularioEditarTarea = document.querySelector('#editTaskForm');
+    if (formularioEditarTarea) {
+        formularioEditarTarea.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const alertaEdicion = document.querySelector('#editTaskAlertError');
+            const datosTarea = {
+                nombre: document.querySelector('#editTaskNameInput').value,
+                descripcion: document.querySelector('#editTaskDescInput').value,
+                fecha: document.querySelector('#editTaskDateInput').value,
+                categoria: document.querySelector('#editTaskCategoryInput').value
+            };
+
+            if (validarTarea && !validarTarea(datosTarea, alertaEdicion, true)) {
+                alertaEdicion.classList.remove('d-none');
+                return;
+            }
+            alertaEdicion.classList.add('d-none');
+            if (typeof onEditarTarea === 'function') {
+                onEditarTarea(Number(document.querySelector('#editTaskIdInput').value), datosTarea);
+            }
+            const modalElement = document.querySelector('#editTaskModal');
+            bootstrap.Modal.getInstance(modalElement)?.hide();
         });
     }
 

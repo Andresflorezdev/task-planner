@@ -19,13 +19,13 @@ function obtenerFechaActual() {
     return año + '-' + mes + '-' + dia;
 }
 
-function validarTarea(tarea, alertaError) {
+function validarTarea(tarea, alertaError, permitirFechaVencida = false) {
     if (!tarea.nombre.trim() || !tarea.descripcion.trim() || !tarea.fecha.trim() || !tarea.categoria.trim()) {
         alertaError.textContent = 'Por favor, completa todos los campos correctamente.';
         return false;
     }
 
-    if (tarea.fecha < obtenerFechaActual()) {
+    if (!permitirFechaVencida && tarea.fecha < obtenerFechaActual()) {
         alertaError.textContent = 'La fecha límite no puede ser anterior a la fecha actual.';
         return false;
     }
@@ -53,6 +53,16 @@ async function iniciarModales() {
 
             taskManager.render();
             taskManager.save();
+        },
+        onEditarTarea: function (taskId, datosTarea) {
+            taskManager.updateTask(taskId, {
+                name: datosTarea.nombre.trim(),
+                description: datosTarea.descripcion.trim(),
+                dueDate: datosTarea.fecha,
+                category: datosTarea.categoria
+            });
+            taskManager.save();
+            taskManager.render();
         },
         onEliminarTarea: function (taskId) {
             taskManager.deleteTask(taskId);
@@ -230,6 +240,10 @@ function renderizarTareas() {
                         <i class="bi bi-eye"></i>
                         <span>Ver tarea</span>
                     </button>
+                    <button type="button" class="btn btn-view-task edit-button" aria-label="Editar ${tarea.name}">
+                        <i class="bi bi-pencil"></i>
+                        <span>Editar</span>
+                    </button>
                     <button type="button" class="btn btn-delete-task delete-button" aria-label="Eliminar ${tarea.name}">
                         <i class="bi bi-trash3"></i>
                         <span>Eliminar</span>
@@ -274,6 +288,25 @@ function renderizarTareas() {
 }
 
 contenedorTareas.addEventListener('click', function (event) {
+    const editButton = event.target.closest('.edit-button');
+    if (editButton) {
+        const taskCard = editButton.closest('[data-task-id]');
+        const taskId = Number(taskCard?.dataset.taskId);
+        const task = taskManager.tasks.find(function (currentTask) {
+            return Number(currentTask.id) === taskId;
+        });
+        if (!task) return;
+
+        document.querySelector('#editTaskIdInput').value = task.id;
+        document.querySelector('#editTaskNameInput').value = task.name;
+        document.querySelector('#editTaskDescInput').value = task.description;
+        document.querySelector('#editTaskDateInput').value = task.dueDate;
+        document.querySelector('#editTaskCategoryInput').value = task.category;
+        document.querySelector('#editTaskAlertError').classList.add('d-none');
+        bootstrap.Modal.getOrCreateInstance(document.querySelector('#editTaskModal')).show();
+        return;
+    }
+
     const viewButton = event.target.closest('.view-button');
     if (viewButton) {
         const taskCard = viewButton.closest('[data-task-id]');

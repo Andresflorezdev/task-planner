@@ -48,6 +48,50 @@
     </div>
 </div>
 
+<!-- Modal Editar Tarea -->
+<div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="editTaskModalLabel">Editar tarea</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body pt-3">
+                <div id="editTaskAlertError" class="alert alert-danger d-none" role="alert"></div>
+                <form id="editTaskForm">
+                    <input type="hidden" id="editTaskIdInput">
+                    <div class="mb-3">
+                        <label for="editTaskNameInput" class="form-label text-secondary small fw-medium">Nombre</label>
+                        <input type="text" class="form-control" id="editTaskNameInput" placeholder="Nombre de la tarea" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editTaskDescInput" class="form-label text-secondary small fw-medium">Descripción</label>
+                        <textarea class="form-control" id="editTaskDescInput" rows="3" placeholder="Detalles de la tarea..." required></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="editTaskDateInput" class="form-label text-secondary small fw-medium">Fecha límite</label>
+                            <input type="date" class="form-control" id="editTaskDateInput" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="editTaskCategoryInput" class="form-label text-secondary small fw-medium">Categoría</label>
+                            <select class="form-select custom-select" id="editTaskCategoryInput" required>
+                                <option value="Urgente">Urgente</option>
+                                <option value="Estudio">Estudio</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Trabajo">Trabajo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-save-task">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Modal Eliminar Tarea -->
 <div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-labelledby="deleteTaskModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
