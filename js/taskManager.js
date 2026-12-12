@@ -38,6 +38,23 @@ class TaskManager {
         return taskFound;
     }
 
+    updateTask(taskId, { name, description, dueDate, category }) {
+        const task = this.tasks.find(function (currentTask) {
+            return Number(currentTask.id) === Number(taskId);
+        });
+
+        if (!task) return false;
+
+        task.name = name;
+        task.description = description;
+        task.dueDate = dueDate;
+        task.category = category;
+        if (task.status !== 'COMPLETADA') {
+            task.status = dueDate < TaskManager.getTodayDate() ? 'VENCIDA' : 'PORHACER';
+        }
+        return true;
+    }
+
     updateOverdueTasks(today = TaskManager.getTodayDate()) {
         let hasChanges = false;
 
